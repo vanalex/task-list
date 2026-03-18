@@ -1,0 +1,22 @@
+services:
+  surrealdb:
+    image: surrealdb/surrealdb:latest
+    container_name: surrealdb
+    user: "0:0"
+    command:
+      - start
+      - --log
+      - info
+      - --user
+      - root
+      - --pass
+      - root
+      - surrealkv:/data/database
+    ports:
+      - "8000:8000"
+    volumes:
+      - surrealdb_data:/data
+    restart: unless-stopped
+
+volumes:
+  surrealdb_data:

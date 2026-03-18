@@ -1,0 +1,44 @@
+### Health check
+GET http://127.0.0.1:3000/health
+Accept: text/plain
+
+### Create task
+POST http://127.0.0.1:3000/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Prepare API release checklist",
+  "description": "Finalize docs and smoke test before deploy.",
+  "priority": "high",
+  "tags": ["release", "ops"],
+  "due_date": "2026-03-15",
+  "estimate_minutes": 45
+}
+
+### List tasks
+GET http://127.0.0.1:3000/tasks
+Accept: application/json
+
+### Get task by id
+# Replace the `id` value with an existing task id returned by POST /tasks.
+GET http://127.0.0.1:3000/tasks/tasks:93gdyfk2marf9zdrsdpq
+Accept: application/json
+
+### Update task
+PUT http://127.0.0.1:3000/tasks/tasks:93gdyfk2marf9zdrsdpq
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Prepare API release checklist (updated)",
+  "description": "Finalize docs, run smoke tests, and notify stakeholders.",
+  "priority": "medium",
+  "tags": ["release", "ops", "status"],
+  "due_date": "2026-03-20",
+  "estimate_minutes": 60,
+  "completed": false
+}
+
+### Delete task
+DELETE http://127.0.0.1:3000/tasks/tasks:93gdyfk2marf9zdrsdpq
